@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIM-RDC-CODESTART | Plateforme Pro</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --unim-red: #ff0000;
+            --primary-blue: #00d2ff;
+            --bg-dark: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION (BARRE ROUGE) --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            height: 80px;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 3px solid var(--unim-red);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1100;
+        }
+
+        .logo-img {
+            height: 35px;
+            width: auto;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--unim-red); }
+
+        .nav-links { list-style: none; display: flex; align-items: center; }
+        .nav-links li { margin-left: 35px; }
+        .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            font-size: 0.85rem; 
+            font-weight: 600;
+            transition: 0.3s; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .nav-links a:hover { color: var(--unim-red); }
+
+        /* BOUTON MENU MOBILE (3 LIGNES) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at 50% 50%, rgba(58, 123, 213, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-badge {
+            background: rgba(255, 0, 0, 0.1);
+            color: var(--unim-red);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff 40%, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #888;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn-glow {
+            padding: 20px 45px;
+            background: var(--unim-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 800;
+            transition: 0.4s;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            background: #e60000;
+        }
+
+        /* --- FEATURES --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 100px 8%;
+            background: #07070a;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 50px 40px;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 0, 0, 0.3);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--unim-red);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .card p { color: #777; font-size: 0.95rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 80px 8% 40px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer-logo { font-size: 1.5rem; font-weight: 800; margin-bottom: 30px; }
+        .socials { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; }
+        .socials a {
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; } /* Affiche les 3 lignes */
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%; /* Caché par défaut */
+                height: 100vh;
+                width: 80%;
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.5s ease;
+                border-left: 2px solid var(--unim-red);
+            }
+
+            .nav-links.active { right: 0; } /* Glisse vers la gauche */
+
+            .nav-links li { margin: 25px 0; }
+            .nav-links a { font-size: 1.2rem; }
+
+            .hero h1 { font-size: 2.8rem; }
+            .features { padding: 60px 5%; grid-template-columns: 1fr; }
+            .btn-glow { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-box">
+            <img src="img/cropped-UNIM-RDC.png" alt="UNIM" class="logo-img">
+            <div class="logo">UNIM-<span>CODESTART</span></div>
+        </div>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <ul class="nav-links" id="nav-list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="choisir-cours.html">Programmes</a></li>
+            <li><a href="Apropos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-badge">L'élite du code en RDC</div>
+        <h1>Construisez votre <br> futur numérique.</h1>
+        <p>Maîtrisez le développement logiciel avec des parcours intensifs conçus par des experts.</p>
+        <a href="choisir-cours.html" class="btn-glow">
+            EXPLORER LES COURS <i class="fas fa-chevron-right"></i>
+        </a>
+    </header>
+
+    <section class="features">
+        <div class="card">
+            <i class="fas fa-bolt"></i>
+            <h3>Méthode Accélérée</h3>
+            <p>Apprenez l'essentiel sans perte de temps grâce à notre pédagogie centrée sur le marché.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-layer-group"></i>
+            <h3>Full-Stack Focus</h3>
+            <p>Du Front-end interactif au Back-end robuste, devenez un développeur polyvalent.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Accompagnement</h3>
+            <p>Un suivi personnalisé et une communauté active pour réussir votre projet.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">UNIM-<span>CODESTART</span></div>
+        <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/971404824"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p style="color: #444; font-size: 0.8rem;">&copy; 2026 UNIM-CODESTART RDC. Excellence, Rigueur, Innovation.</p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        menuBtn.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            
+            // Animation optionnelle des lignes du menu
+            menuBtn.children[0].style.transform = navList.classList.contains('active') ? 'rotate(45deg) translate(5px, 6px)' : 'none';
+            menuBtn.children[1].style.opacity = navList.classList.contains('active') ? '0' : '1';
+            menuBtn.children[2].style.transform = navList.classList.contains('active') ? 'rotate(-45deg) translate(5px, -6px)' : 'none';
+        });
+    </script>
+
+</body>
+</html>

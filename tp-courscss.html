@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Interactif CSS | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --unim-red: #ff0000;
+            --bg-dark: #0a0b14;
+            --glass: rgba(255, 255, 255, 0.07);
+            --success: #00ff88;
+            --error: #ff4444;
+            --accent: #00d4ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+
+        body {
+            background: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 0%, #1a1b3a, #0a0b14);
+            color: white; min-height: 100vh; display: flex; flex-direction: column;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: rgba(5, 5, 10, 0.95);
+            border-bottom: 3px solid var(--unim-red);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 900; color: white; font-size: 1.2rem; }
+        .unim-logo-placeholder { width: 40px; height: 40px; background: #fff; border-radius: 8px; margin-right: 12px; display: flex; align-items: center; justify-content: center; }
+        .unim-logo-placeholder i { color: var(--unim-red); font-size: 1.5rem; }
+        .logo-text span { color: var(--unim-red); }
+
+        /* --- CARTE TP --- */
+        .tp-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .tp-box { 
+            background: var(--glass); backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,255,255,0.1); padding: clamp(20px, 5vw, 40px); 
+            border-radius: 30px; max-width: 600px; width: 100%; text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .progression { color: var(--unim-red); font-size: 0.75rem; font-weight: bold; letter-spacing: 2px; margin-bottom: 15px; }
+        
+        /* ZONE D'EXERCICE */
+        .preview-area { 
+            background: rgba(0,0,0,0.4); border-radius: 20px; padding: 40px; 
+            margin: 25px 0; min-height: 160px; display: flex; align-items: center; justify-content: center;
+            border: 2px solid rgba(255,255,255,0.05);
+        }
+
+        #target-box { 
+            padding: 20px; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-weight: 700; border: 2px solid transparent;
+        }
+
+        /* INPUTS */
+        .field-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; font-size: 0.85rem; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+        
+        .input-container { position: relative; }
+        .input-container i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #666; }
+
+        input { 
+            width: 100%; padding: 16px 16px 16px 45px; background: rgba(0,0,0,0.6); 
+            border: 2px solid rgba(255,255,255,0.1); border-radius: 15px; 
+            color: #ffca28; font-family: 'Fira Code', monospace; font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--unim-red); box-shadow: 0 0 15px rgba(255,0,0,0.2); }
+
+        .main-btn { 
+            width: 100%; padding: 18px; border: none; border-radius: 15px; 
+            background: linear-gradient(135deg, var(--unim-red), #b30000); 
+            color: white; font-weight: 800; cursor: pointer; font-size: 1rem;
+            text-transform: uppercase; letter-spacing: 1px; transition: 0.3s;
+        }
+        .main-btn:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        #feedback { margin-top: 20px; padding: 15px; border-radius: 12px; font-weight: 600; display: none; animation: fadeIn 0.3s; }
+        .success { color: var(--success); background: rgba(0, 255, 136, 0.1); border: 1px solid var(--success); display: block !important; }
+        .error { color: var(--error); background: rgba(255, 68, 68, 0.1); border: 1px solid var(--error); display: block !important; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="unim-logo-placeholder"><i class="fas fa-terminal"></i></div>
+            <div class="logo-text"><span>UNIM</span>-CODESTART</div>
+        </a>
+        <a href="courscss.html" style="color:white; text-decoration:none; font-weight:bold; font-size:0.9rem;">
+            <i class="fas fa-arrow-left"></i> COURS
+        </a>
+    </nav>
+
+    <div class="tp-container">
+        <div class="tp-box" id="game-container">
+            <div class="progression" id="count-label">CHARGEMENT DU LABO...</div>
+            <h2 id="quest-title"><i class="fas fa-vial"></i> Mission en cours</h2>
+            <p id="quest-desc" style="color:#aaa; margin-top:10px;"></p>
+
+            <div class="preview-area">
+                <div id="target-box">TEST VISUEL</div>
+            </div>
+
+            <div class="field-group">
+                <label id="prop-label">Propriété</label>
+                <div class="input-container">
+                    <i class="fas fa-keyboard"></i>
+                    <input type="text" id="userInput" placeholder="Exemple: 20px, red, center..." autocomplete="off">
+                </div>
+            </div>
+
+            <button class="main-btn" onclick="checkAnswer()">VÉRIFIER LA SYNTAXE</button>
+            <div id="feedback"></div>
+        </div>
+    </div>
+
+    <script>
+        // Banque de données avec icônes et descriptifs
+        const questionsPool = [
+            { icon: "fa-palette", title: "La Couleur", desc: "Appliquez le rouge en hexadécimal (#ff0000).", prop: "color", ans: "#ff0000" },
+            { icon: "fa-text-height", title: "Taille de police", desc: "Agrandissez le texte à 45px.", prop: "fontSize", ans: "45px" },
+            { icon: "fa-align-center", title: "Alignement", desc: "Centrez le texte horizontalement (center).", prop: "textAlign", ans: "center" },
+            { icon: "fa-square", title: "Espacement", desc: "Ajoutez un padding interne de 20px.", prop: "padding", ans: "20px" },
+            { icon: "fa-circle-notch", title: "Bordure", desc: "Arrondissez les angles à 15px (border-radius).", prop: "borderRadius", ans: "15px" },
+            { icon: "fa-fill-drip", title: "Arrière-plan", desc: "Mettez le fond en bleu (blue).", prop: "backgroundColor", ans: "blue" },
+            { icon: "fa-font", title: "Majuscules", desc: "Transformez le texte en majuscules (uppercase).", prop: "textTransform", ans: "uppercase" }
+        ];
+
+        let availableQuestions = [];
+        let currentQ = null;
+
+        function startGame() {
+            availableQuestions = [...questionsPool].sort(() => 0.5 - Math.random());
+            nextLevel();
+        }
+
+        function nextLevel() {
+            if (availableQuestions.length === 0) {
+                victory();
+                return;
+            }
+
+            currentQ = availableQuestions[0];
+            
+            // Mise à jour UI
+            document.getElementById("count-label").innerText = `IL RESTE ${availableQuestions.length} ÉTAPES`;
+            document.getElementById("quest-title").innerHTML = `<i class="fas ${currentQ.icon}"></i> ${currentQ.title}`;
+            document.getElementById("quest-desc").innerText = currentQ.desc;
+            
+            // Formatage de la propriété pour l'utilisateur (ex: borderRadius -> border-radius)
+            const cssPropName = currentQ.prop.replace(/([A-Z])/g, "-$1").toLowerCase();
+            document.getElementById("prop-label").innerText = `Valeur pour la propriété : ${cssPropName}`;
+            
+            document.getElementById("userInput").value = "";
+            document.getElementById("feedback").style.display = "none";
+            document.getElementById("target-box").style = ""; // Reset du style
+        }
+
+        function checkAnswer() {
+            const rawInput = document.getElementById("userInput").value.trim().toLowerCase();
+            const feedback = document.getElementById("feedback");
+            const target = document.getElementById("target-box");
+
+            // Comparaison intelligente (on enlève les guillemets ou points-virgules si l'élève en met)
+            const cleanInput = rawInput.replace(/['";]/g, "");
+
+            if (cleanInput === currentQ.ans.toLowerCase()) {
+                // SUCCÈS
+                target.style[currentQ.prop] = currentQ.ans;
+                feedback.className = "success";
+                feedback.innerHTML = `<i class="fas fa-check"></i> Excellent ! La propriété est validée.`;
+                
+                // Retrait de la question
+                availableQuestions.shift();
+
+                setTimeout(nextLevel, 1500);
+            } else {
+                // ÉCHEC
+                feedback.className = "error";
+                feedback.innerHTML = `<i class="fas fa-times"></i> Erreur. Indice : La réponse attendue est "${currentQ.ans}"`;
+                
+                // Animation de secousse
+                const input = document.getElementById("userInput");
+                input.style.borderColor = "var(--error)";
+                input.animate([
+                    { transform: 'translateX(-10px)' },
+                    { transform: 'translateX(10px)' }
+                ], { duration: 100, iterations: 3 });
+            }
+        }
+
+        function victory() {
+            document.getElementById("game-container").innerHTML = `
+                <div style="padding:20px;">
+                    <i class="fas fa-trophy" style="font-size:5rem; color:#ffca28; margin-bottom:20px;"></i>
+                    <h2 style="font-size:2rem;">DÉVELOPPEUR VALIDÉ !</h2>
+                    <p style="margin:15px 0; color:#aaa;">Toutes les propriétés du cours ont été maîtrisées avec succès.</p>
+                    <button class="main-btn" onclick="location.reload()">RECOMMENCER LE TEST</button>
+                    <a href="courscss.html" style="display:block; margin-top:20px; color:var(--accent); text-decoration:none; font-weight:bold;">RETOURNER AU COURS</a>
+                </div>
+            `;
+        }
+
+        startGame();
+    </script>
+</body>
+</html>

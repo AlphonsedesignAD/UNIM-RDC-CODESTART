@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen JS | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #080912;
+            --unim-red: #ff0000;
+            --js-yellow: #f7df1e;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-dark); color: white; min-height: 100vh; }
+
+        /* --- NAVBAR ROUGE --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: rgba(8, 9, 18, 0.95);
+            border-bottom: 2px solid var(--unim-red); position: sticky; top: 0;
+        }
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 800; color: white; }
+        .logo-box { width: 35px; height: 35px; background: #fff; border-radius: 6px; margin-right: 10px; display: flex; align-items: center; justify-content: center; }
+        .logo-box i { color: var(--unim-red); }
+
+        /* --- ZONE TP --- */
+        .tp-wrapper { max-width: 600px; margin: 60px auto; padding: 0 20px; }
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px; border-radius: 30px; text-align: center;
+        }
+
+        .progress-container { width: 100%; height: 8px; background: #222; border-radius: 10px; margin-bottom: 30px; }
+        .progress-fill { height: 100%; background: var(--unim-red); width: 0%; transition: 0.5s; border-radius: 10px; }
+
+        h2 { margin-bottom: 10px; color: var(--js-yellow); }
+        .consigne { margin-bottom: 25px; color: #ccc; font-size: 0.95rem; }
+
+        .input-area { background: #000; padding: 20px; border-radius: 15px; border-left: 3px solid var(--unim-red); margin-bottom: 20px; text-align: left; }
+        input { 
+            background: #111; border: 1px solid #333; color: #98c379; 
+            padding: 12px; width: 100%; border-radius: 8px; outline: none; 
+            font-family: monospace; margin-top: 10px;
+        }
+        input:focus { border-color: var(--unim-red); }
+
+        button {
+            background: var(--unim-red); color: white; border: none;
+            padding: 15px 30px; border-radius: 50px; font-weight: 800;
+            width: 100%; cursor: pointer; transition: 0.3s;
+        }
+        button:hover { transform: scale(1.02); background: #cc0000; }
+
+        #feedback { margin-top: 20px; font-weight: bold; min-height: 24px; }
+        .success { color: #00ff88; }
+        .error { color: #ff4444; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-box"><i class="fab fa-js"></i></div>
+            <div class="logo-text">UNIM-<span>CODESTART</span></div>
+        </a>
+        <a href="cours-js.html" style="color:white;"><i class="fas fa-times"></i></a>
+    </nav>
+
+    <div class="tp-wrapper">
+        <div class="glass-card" id="examen-box">
+            <div class="progress-container"><div class="progress-fill" id="bar"></div></div>
+            
+            <h2 id="q-title">Question 1</h2>
+            <p class="consigne" id="q-text">Quelle commande affiche une boîte de message ?</p>
+
+            <div class="input-area">
+                <code id="code-hint" style="color:#666;">// Réponse attendue</code>
+                <input type="text" id="jsInput" spellcheck="false" autocomplete="off" placeholder="Tapez ici...">
+            </div>
+
+            <button onclick="verifierReponse()">VÉRIFIER LA RÉPONSE</button>
+            <p id="feedback"></p>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURATION DES QUESTIONS (Basé sur tes 7 chapitres) ---
+        const questions = [
+            { t: "1. Variables", q: "Déclarez une variable modifiable 'x' égale à 5.", s: "let x = 5;" },
+            { t: "2. Conditions", q: "Quelle commande permet de tester si x est égal à 10 ?", s: "if (x === 10)" },
+            { t: "3. Fonctions", q: "Quel mot-clé permet de renvoyer une valeur dans une fonction ?", s: "return" },
+            { t: "4. Objets", q: "Comment accéder à la propriété 'nom' d'un objet 'p' ?", s: "p.nom" },
+            { t: "5. Classes", q: "Quel mot-clé crée une instance d'une classe ?", s: "new" },
+            { t: "6. Async", q: "Quel mot-clé attend la fin d'une promesse (utilisé avec async) ?", s: "await" },
+            { t: "7. Storage", q: "Quelle méthode LocalStorage permet de sauvegarder une donnée ?", s: "localStorage.setItem" }
+        ];
+
+        let index = 0;
+
+        // --- 2. LOGIQUE D'AFFICHAGE ---
+        function chargerQuestion() {
+            if (index >= questions.length) {
+                document.getElementById('examen-box').innerHTML = `
+                    <i class="fas fa-trophy" style="font-size:3rem; color:var(--js-yellow); margin-bottom:20px;"></i>
+                    <h2>EXAMEN RÉUSSI !</h2>
+                    <p>Félicitations, vous maîtrisez JavaScript.</p>
+                    <br><a href="choisir-cours.html" style="color:white; text-decoration:underline;">Retour au menu</a>
+                `;
+                return;
+            }
+
+            const q = questions[index];
+            document.getElementById('q-title').innerText = q.t;
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('jsInput').value = "";
+            document.getElementById('feedback').innerText = "";
+            
+            // Mise à jour de la barre
+            let prog = (index / questions.length) * 100;
+            document.getElementById('bar').style.width = prog + "%";
+        }
+
+        // --- 3. LOGIQUE DE VÉRIFICATION ---
+        function verifierReponse() {
+            let val = document.getElementById("jsInput").value.trim();
+            let feedback = document.getElementById("feedback");
+
+            if (val === questions[index].s) {
+                feedback.innerHTML = "Correct ! 🎉";
+                feedback.className = "success";
+                index++; // On passe à la question suivante
+                setTimeout(chargerQuestion, 1000); // On attend 1 sec avant de changer
+            } else {
+                feedback.innerHTML = "Erreur. Regardez bien la syntaxe (espaces, ; etc).";
+                feedback.className = "error";
+            }
+        }
+
+        // Initialisation
+        window.onload = chargerQuestion;
+    </script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expert JavaScript | UNIM-CODESTART</title>
+<link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-dark:#080912;
+    --unim-red:#ff0000;
+    --js-yellow:#f7df1e;
+    --glass:rgba(255,255,255,0.03);
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background:var(--bg-dark);
+    color:white;
+    line-height:1.7;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 5%;
+    background:rgba(8,9,18,0.95);
+    border-bottom:2px solid var(--unim-red);
+    position:sticky;
+    top:0;
+}
+
+.nav-logo{
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+    font-weight:800;
+    color:white;
+}
+
+.logo-box{
+    width:35px;
+    height:35px;
+    background:#fff;
+    border-radius:6px;
+    margin-right:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo-box i{color:var(--unim-red);}
+.logo-text span{color:var(--unim-red);}
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.glass-card{
+    background:var(--glass);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:30px;
+    animation:fadeIn 0.8s ease-out;
+}
+
+h1{text-align:center;margin-bottom:30px;}
+h1 span{color:var(--js-yellow);}
+h3{color:var(--js-yellow);margin:25px 0 10px;display:flex;align-items:center;}
+h3 i{margin-right:12px;color:var(--unim-red);}
+
+p{margin-bottom:10px;color:#ccc;}
+
+.code-block{
+    background:#000;
+    padding:18px;
+    border-radius:12px;
+    font-family:'Fira Code',monospace;
+    font-size:0.9rem;
+    border-left:3px solid var(--unim-red);
+    margin:15px 0;
+    color:#dcdcdc;
+    overflow-x:auto;
+}
+
+.k{color:#c678dd;}
+.f{color:#61afef;}
+.s{color:#98c379;}
+.v{color:#d19a66;}
+
+.btn-tp{
+    display:block;
+    width:fit-content;
+    margin:40px auto 0;
+    padding:15px 40px;
+    background:var(--unim-red);
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:800;
+    transition:0.3s;
+}
+
+.btn-tp:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 20px rgba(255,0,0,0.3);
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#444;
+    font-size:0.8rem;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo">
+<div class="logo-box"><i class="fab fa-js"></i></div>
+<div class="logo-text"><span>UNIM</span>-CODESTART</div>
+</a>
+<a href="choisir-cours.html" style="color:white;"><i class="fas fa-times"></i></a>
+</nav>
+
+<div class="container">
+<div class="glass-card">
+
+<h1>Le Guide Ultime <span>JavaScript</span></h1>
+
+<section>
+<h3><i class="fas fa-database"></i> 1. Variables & Types</h3>
+<p><b>const</b> = valeur fixe | <b>let</b> = variable modifiable.</p>
+<div class="code-block">
+<span class="k">const</span> ecole = <span class="s">"UNIM"</span>; <br>
+<span class="k">let</span> age = <span class="v">20</span>; <br>
+<span class="k">let</span> liste = [<span class="s">"Jean"</span>, <span class="s">"Marie"</span>];
+</div>
+<p>Les tableaux utilisent [] et stockent plusieurs valeurs.</p>
+</section>
+
+<section>
+<h3><i class="fas fa-brain"></i> 2. Conditions & Boucles</h3>
+<p>Les conditions permettent de prendre des décisions.</p>
+<div class="code-block">
+<span class="k">if</span>(age > <span class="v">18</span>){ <br>
+&nbsp;&nbsp;<span class="f">console.log</span>(<span class="s">"Majeur"</span>); <br>
+} <br><br>
+<span class="k">for</span>(<span class="k">let</span> i=<span class="v">0</span>; i&lt;<span class="v">5</span>; i++){ <br>
+&nbsp;&nbsp;<span class="f">console.log</span>(i); <br>
+}
+</div>
+<p>La boucle s'exécute tant que la condition est vraie.</p>
+</section>
+
+<section>
+<h3><i class="fas fa-cogs"></i> 3. Fonctions</h3>
+<p>Une fonction regroupe des instructions réutilisables.</p>
+<div class="code-block">
+<span class="k">function</span> saluer(nom){ <br>
+&nbsp;&nbsp;<span class="k">return</span> <span class="s">"Bonjour "</span> + nom; <br>
+}
+</div>
+<p>Le mot-clé <b>return</b> renvoie une valeur.</p>
+</section>
+
+<section>
+<h3><i class="fas fa-object-group"></i> 4. Objets</h3>
+<p>Les objets stockent des données structurées.</p>
+<div class="code-block">
+<span class="k">let</span> etudiant = { <br>
+&nbsp;&nbsp;nom: <span class="s">"Paul"</span>, <br>
+&nbsp;&nbsp;age: <span class="v">22</span> <br>
+}; <br>
+<span class="f">console.log</span>(etudiant.nom);
+</div>
+<p>On accède aux propriétés avec le point.</p>
+</section>
+
+<section>
+<h3><i class="fas fa-user-graduate"></i> 5. Classes (POO)</h3>
+<p>JavaScript supporte la programmation orientée objet.</p>
+<div class="code-block">
+<span class="k">class</span> Personne { <br>
+&nbsp;&nbsp;<span class="k">constructor</span>(nom){ <br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">this</span>.nom = nom; <br>
+&nbsp;&nbsp;} <br>
+} <br>
+<span class="k">let</span> p1 = <span class="k">new</span> Personne(<span class="s">"Ali"</span>);
+</div>
+<p><b>new</b> crée une instance de classe.</p>
+</section>
+
+<section>
+<h3><i class="fas fa-clock"></i> 6. Async / Await</h3>
+<p>Permet d’attendre une opération longue (API).</p>
+<div class="code-block">
+<span class="k">async function</span> charger(){ <br>
+&nbsp;&nbsp;<span class="k">let</span> res = <span class="k">await</span> fetch(<span class="s">"https://api.exemple.com"</span>); <br>
+&nbsp;&nbsp;<span class="k">let</span> data = <span class="k">await</span> res.json(); <br>
+&nbsp;&nbsp;<span class="f">console.log</span>(data); <br>
+}
+</div>
+<p><b>await</b> bloque jusqu’à réception des données.</p>
+</section>
+
+<section>
+<h3><i class="fas fa-save"></i> 7. LocalStorage</h3>
+<p>Sauvegarder des données dans le navigateur.</p>
+<div class="code-block">
+localStorage.setItem(<span class="s">"nom"</span>, <span class="s">"UNIM"</span>); <br>
+<span class="k">let</span> valeur = localStorage.getItem(<span class="s">"nom"</span>);
+</div>
+<p>Les données restent même après rechargement.</p>
+</section>
+
+<a href="tp-coursjs.html" class="btn-tp">DÉMARRER L'EXAMEN →</a>
+
+</div>
+</div>
+
+<footer>&copy; 2026 UNIM-CODESTART - Excellence & Technologie.</footer>
+
+</body>
+</html>

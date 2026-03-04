@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen PHP | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0a0b14;
+            --unim-red: #ff0000;
+            --php-accent: #777bb4;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--bg-body); 
+            color: #ffffff; 
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NAVBAR ÉPURÉE --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; height: 70px;
+            background: rgba(10, 11, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--unim-red);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .nav-logo { display: flex; align-items: center; text-decoration: none; color: white; font-weight: 800; letter-spacing: -0.5px; }
+        .logo-box { width: 32px; height: 32px; background: white; border-radius: 8px; margin-right: 12px; display: flex; align-items: center; justify-content: center; color: var(--unim-red); }
+
+        /* --- CONTENEUR PRINCIPAL --- */
+        .tp-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        
+        .main-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- PROGRESSION --- */
+        .progress-container { margin-bottom: 30px; }
+        .progress-text { display: flex; justify-content: space-between; font-size: 0.8rem; color: #888; margin-bottom: 8px; font-weight: 600; }
+        .bar-bg { background: rgba(255,255,255,0.05); height: 8px; border-radius: 10px; overflow: hidden; }
+        #fill { height: 100%; background: linear-gradient(90deg, var(--unim-red), #ff4d4d); width: 0%; transition: width 0.6s cubic-bezier(0.17, 0.67, 0.83, 0.67); }
+
+        /* --- ZONE DE JEU --- */
+        h2 { font-size: 1.5rem; margin-bottom: 10px; color: #fff; }
+        #q-text { color: #b0b0b0; margin-bottom: 25px; line-height: 1.5; }
+
+        .input-group { position: relative; margin-bottom: 25px; }
+        input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            color: var(--php-accent);
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--php-accent); outline: none; background: rgba(0, 0, 0, 0.4); }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            background: white;
+            color: var(--bg-body);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        button:hover { background: #e0e0e0; transform: translateY(-2px); }
+
+        #res { margin-top: 20px; font-size: 0.9rem; font-weight: 600; height: 20px; }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+
+        footer { padding: 20px; text-align: center; font-size: 0.75rem; color: #444; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-box"><i class="fab fa-php"></i></div>
+            <span>UNIM-CODESTART</span>
+        </a>
+        <a href="choisir-cours.html" style="color:#666;"><i class="fas fa-times"></i></a>
+    </nav>
+
+    <div class="tp-wrapper">
+        <div class="main-card" id="tp-engine">
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span id="step-label">Étape 1 sur 5</span>
+                    <span id="percent">0%</span>
+                </div>
+                <div class="bar-bg"><div id="fill"></div></div>
+            </div>
+
+            <h2 id="q-title">Chargement...</h2>
+            <p id="q-text">Préparez-vous pour le défi.</p>
+
+            <div class="input-group">
+                <input type="text" id="phpInput" spellcheck="false" autocomplete="off" placeholder="Tapez votre réponse ici...">
+            </div>
+
+            <button onclick="checkPHP()">
+                VALIDER LA RÉPONSE
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <p id="res"></p>
+        </div>
+    </div>
+
+    <footer>DESIGNED FOR UNIM-CODESTART &copy; 2026</footer>
+
+    <script>
+        const questions = [
+            { t: "Affichage", q: "Quel mot-clé affiche du texte en PHP ?", s: "echo" },
+            { t: "Variables", q: "Déclarez une variable nommée 'x' égale à 10.", s: "$x = 10;" },
+            { t: "Concaténation", q: "Quel symbole (le point) colle deux chaînes ?", s: "." },
+            { t: "Données", q: "Superglobale qui reçoit les données POST ?", s: "$_POST" },
+            { t: "Balises", q: "Symbole pour fermer le bloc PHP ?", s: "?>" }
+        ];
+
+        let index = 0;
+
+        function loadQuestion() {
+            if (index >= questions.length) {
+                renderFinal();
+                return;
+            }
+            const current = questions[index];
+            document.getElementById('q-title').innerText = current.t;
+            document.getElementById('q-text').innerText = current.q;
+            document.getElementById('step-label').innerText = `Étape ${index + 1} sur ${questions.length}`;
+            document.getElementById('percent').innerText = Math.round((index / questions.length) * 100) + "%";
+            document.getElementById('fill').style.width = (index / questions.length * 100) + "%";
+            document.getElementById('phpInput').value = "";
+            document.getElementById('res').innerText = "";
+        }
+
+        function checkPHP() {
+            const input = document.getElementById('phpInput').value.trim();
+            const res = document.getElementById('res');
+
+            if (input === questions[index].s) {
+                res.innerText = "Excellent !";
+                res.className = "success";
+                index++;
+                setTimeout(loadQuestion, 1000);
+            } else {
+                res.innerText = "Réponse incorrecte, réessayez.";
+                res.className = "error";
+            }
+        }
+
+        function renderFinal() {
+            document.getElementById('tp-engine').innerHTML = `
+                <div style="text-align:center; padding: 20px 0;">
+                    <div style="width:80px; height:80px; background:rgba(16,185,129,0.1); color:#10b981; border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 20px; font-size:2rem;">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2>Parcours Terminé !</h2>
+                    <p style="color:#888; margin-bottom:30px;">Vous maîtrisez désormais les bases du PHP.</p>
+                    <button onclick="window.location.href='index.html'">RETOURNER À L'ACCUEIL</button>
+                </div>
+            `;
+            document.getElementById('fill').style.width = "100%";
+            document.getElementById('percent').innerText = "100%";
+        }
+
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Langage C | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0b0e14;
+            --unim-red: #ff0000;
+            --c-blue: #00599C;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-dark); color: #e0e0e0; line-height: 1.6; }
+
+        /* --- NAVBAR ROUGE (Instruction mémorisée) --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 5%; background: rgba(11, 14, 20, 0.98);
+            border-bottom: 2px solid var(--unim-red); position: sticky; top: 0; z-index: 1000;
+        }
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 800; color: white; }
+        .logo-box { width: 35px; height: 35px; background: #fff; border-radius: 6px; margin-right: 10px; display: flex; align-items: center; justify-content: center; }
+        .logo-box i { color: var(--unim-red); }
+
+        /* --- CONTENU --- */
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px; border-radius: 20px;
+        }
+
+        h1 { color: #fff; text-align: center; margin-bottom: 30px; font-size: 2.2rem; }
+        h1 span { color: var(--c-blue); }
+        h3 { color: var(--c-blue); margin-top: 30px; display: flex; align-items: center; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        h3 i { margin-right: 10px; font-size: 1.2rem; }
+
+        /* --- CODE BLOCK MONOKAI --- */
+        pre {
+            background: #1e1e1e; padding: 20px; border-radius: 10px;
+            font-family: 'Consolas', monospace; overflow-x: auto;
+            border-left: 4px solid var(--c-blue); margin: 15px 0; font-size: 0.9rem;
+        }
+        .keyword { color: #f92672; }
+        .func { color: #a6e22e; }
+        .type { color: #66d9ef; }
+        .str { color: #e6db74; }
+
+        .btn-tp {
+            display: block; width: fit-content; margin: 40px auto 0; padding: 15px 40px;
+            background: var(--c-blue); color: white; text-decoration: none;
+            border-radius: 50px; font-weight: 800; transition: 0.3s;
+        }
+        .btn-tp:hover { transform: scale(1.05); background: #004477; box-shadow: 0 0 20px rgba(0, 89, 156, 0.4); }
+
+        footer { text-align: center; padding: 40px; color: #444; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-box">C</div>
+            <div class="logo-text">UNIM-<span>CODESTART</span></div>
+        </a>
+        <a href="choisir-cours.html" style="color:white;"><i class="fas fa-times"></i></a>
+    </nav>
+
+    <div class="container">
+        <div class="glass-card">
+            <h1>Le Langage <span>C</span> : Maîtrise Système</h1>
+            <p>Le C est un langage compilé, rapide et proche du matériel. C'est l'ancêtre de presque tous les langages modernes.</p>
+
+            <h3><i class="fas fa-microchip"></i> 1. Structure Minimale</h3>
+            <p>Tout programme C doit contenir une fonction <code>main</code>.</p>
+            <pre>
+<span class="keyword">#include</span> &lt;stdio.h&gt;
+
+<span class="type">int</span> <span class="func">main</span>() {
+    <span class="func">printf</span>(<span class="str">"Bonjour UNIM"</span>);
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</pre>
+
+            <h3><i class="fas fa-database"></i> 2. Variables et Types</h3>
+            <p>En C, on doit <b>obligatoirement</b> déclarer le type avant d'utiliser une variable.</p>
+            <pre>
+<span class="type">int</span> age = <span class="number">20</span>;       <span class="comment">// Entier</span>
+<span class="type">float</span> prix = <span class="number">12.5</span>;  <span class="comment">// Nombre à virgule</span>
+<span class="type">char</span> lettre = <span class="str">'A'</span>;  <span class="comment">// Un seul caractère</span></pre>
+
+            <h3><i class="fas fa-mouse-pointer"></i> 3. Les Pointeurs (Crucial)</h3>
+            <p>Un pointeur stocke l'<b>adresse mémoire</b> d'une autre variable.</p>
+            <pre>
+<span class="type">int</span> x = <span class="number">10</span>;
+<span class="type">int</span> *ptr = &x; <span class="comment">// ptr contient l'adresse de x</span></pre>
+            
+
+            <h3><i class="fas fa-project-diagram"></i> 4. Les Tableaux</h3>
+            <p>Une suite de variables du même type stockées côte à côte.</p>
+            <pre>
+<span class="type">int</span> notes[<span class="number">3</span>] = {<span class="number">15</span>, <span class="number">18</span>, <span class="number">12</span>};</pre>
+
+            <h3><i class="fas fa-folder-tree"></i> 5. Les Structures (Struct)</h3>
+            <p>Pour créer vos propres types de données complexes.</p>
+            <pre>
+<span class="keyword">struct</span> Etudiant {
+    <span class="type">char</span> nom[<span class="number">20</span>];
+    <span class="type">int</span> grade;
+};</pre>
+
+            <h3><i class="fas fa-memory"></i> 6. Allocation Dynamique</h3>
+            <p>Demander de la mémoire pendant que le programme tourne (RAM).</p>
+            <pre>
+<span class="type">int</span> *p = <span class="func">malloc</span>(<span class="keyword">sizeof</span>(<span class="type">int</span>));
+<span class="func">free</span>(p); <span class="comment">// Toujours libérer la mémoire !</span></pre>
+            
+
+            <a href="tp-coursc.html" class="btn-tp">DÉMARRER LE TEST EN C →</a>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 UNIM-CODESTART - Rigueur et Performance.</footer>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Java Avancé | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f101a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --unim-red: #ff0000;
+            --accent: #00d2ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% -20%, #1e2a4a, #0f101a);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR MÉMORISÉE --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 5%; background: rgba(15, 16, 26, 0.95);
+            backdrop-filter: blur(10px); border-bottom: 2px solid var(--unim-red);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 800; color: white; }
+        .unim-logo-placeholder { width: 35px; height: 35px; background: #fff; border-radius: 6px; margin-right: 10px; display: flex; align-items: center; justify-content: center; }
+        .unim-logo-placeholder i { color: var(--unim-red); }
+        .logo-text span { color: var(--unim-red); }
+
+        .main-container { max-width: 950px; margin: 30px auto; padding: 0 20px; }
+
+        /* --- EXPLICATION GRID --- */
+        .explanation-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+            align-items: start;
+        }
+
+        .code-zone {
+            background: #050505;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #dcdcdc;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow-x: auto;
+        }
+
+        .info-zone {
+            background: var(--glass);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .info-zone h4 { color: var(--accent); margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; }
+        .info-zone ul { list-style: none; font-size: 0.85rem; }
+        .info-zone li { margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; }
+        .info-zone b { color: var(--unim-red); }
+
+        .keyword { color: #cc7832; }
+        .type { color: #ffc66d; }
+        .string { color: #6a8759; }
+        .comment { color: #808080; }
+
+        h2 { margin: 40px 0 20px; font-size: 1.5rem; border-left: 4px solid var(--unim-red); padding-left: 15px; }
+
+        @media (max-width: 768px) {
+            .explanation-grid { grid-template-columns: 1fr; }
+        }
+
+        .btn-tp {
+            display: block; width: fit-content; margin: 40px auto;
+            padding: 15px 40px; background: var(--unim-red);
+            color: white; text-decoration: none; border-radius: 50px;
+            font-weight: bold; transition: 0.3s;
+        }
+        .btn-tp:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,0,0,0.4); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="unim-logo-placeholder"><i class="fab fa-java"></i></div>
+            <div class="logo-text"><span>UNIM</span>-CODESTART</div>
+        </a>
+    </nav>
+
+    <div class="main-container">
+        <header style="text-align: center; margin-bottom: 50px;">
+            <h1>Maîtriser la Logique <span>Java</span></h1>
+            <p>Comprendre chaque ligne pour devenir un expert.</p>
+        </header>
+
+        <h2>1. Analyse du "Hello World"</h2>
+        <div class="explanation-grid">
+            <div class="code-zone">
+                <span class="keyword">public class</span> Main { <br>
+                &nbsp;&nbsp;<span class="keyword">public static void</span> main(<span class="type">String</span>[] args) { <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(<span class="string">"Hello"</span>); <br>
+                &nbsp;&nbsp;} <br>
+                }
+            </div>
+            <div class="info-zone">
+                <h4>Détails du code :</h4>
+                <ul>
+                    <li><b>public class Main</b> : Définit le conteneur principal. Le nom (Main) doit être le même que le fichier.</li>
+                    <li><b>public static void</b> : Ce sont des modificateurs qui permettent à Java de lancer le programme sans erreur.</li>
+                    <li><b>main(...)</b> : C'est le point d'entrée. Sans cette ligne, le code ne peut pas s'exécuter.</li>
+                    <li><b>System.out.println</b> : La commande pour envoyer du texte vers la console.</li>
+                </ul>
+            </div>
+        </div>
+
+        
+
+[Image of Java Program execution flow]
+
+
+        <h2>2. Variables et Déclarations</h2>
+        <div class="explanation-grid">
+            <div class="code-zone">
+                <span class="type">int</span> points = <span class="keyword">100</span>; <br>
+                <span class="type">String</span> grade = <span class="string">"A"</span>; <br>
+                <span class="type">double</span> prix = <span class="keyword">15.5</span>;
+            </div>
+            <div class="info-zone">
+                <h4>Détails des types :</h4>
+                <ul>
+                    <li><b>int</b> : Pour les nombres entiers (sans virgule).</li>
+                    <li><b>String</b> : Pour les chaînes de caractères (toujours avec des "guillemets").</li>
+                    <li><b>double</b> : Pour les nombres décimaux (on utilise un point, pas une virgule).</li>
+                    <li><b>;</b> : Chaque ligne de calcul ou de variable doit finir par ce symbole.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>3. Les Conditions (If/Else)</h2>
+        <div class="explanation-grid">
+            <div class="code-zone">
+                <span class="keyword">if</span> (age >= <span class="keyword">18</span>) { <br>
+                &nbsp;&nbsp;System.out.println(<span class="string">"Accès Autorisé"</span>); <br>
+                } <span class="keyword">else</span> { <br>
+                &nbsp;&nbsp;System.out.println(<span class="string">"Refusé"</span>); <br>
+                }
+            </div>
+            <div class="info-zone">
+                <h4>Détails logiques :</h4>
+                <ul>
+                    <li><b>if (condition)</b> : Vérifie si la parenthèse est vraie.</li>
+                    <li><b>{ }</b> : Les accolades délimitent ce qui doit être exécuté si la condition est remplie.</li>
+                    <li><b>else</b> : Le plan B si la condition du "if" est fausse.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>4. La Boucle For (Répétition)</h2>
+        <div class="explanation-grid">
+            <div class="code-zone">
+                <span class="keyword">for</span> (<span class="type">int</span> i = <span class="keyword">0</span>; i < <span class="keyword">5</span>; i++) { <br>
+                &nbsp;&nbsp;System.out.println(<span class="string">"Tour n° "</span> + i); <br>
+                }
+            </div>
+            <div class="info-zone">
+                <h4>Détails de répétition :</h4>
+                <ul>
+                    <li><b>int i = 0</b> : Création d'un compteur qui commence à zéro.</li>
+                    <li><b>i < 5</b> : La boucle s'arrête dès que i atteint 5.</li>
+                    <li><b>i++</b> : Ajoute +1 au compteur après chaque tour.</li>
+                    <li><b>+ i</b> : Fusionne le texte avec la valeur actuelle du compteur.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>5. Les Tableaux (Arrays)</h2>
+        <div class="explanation-grid">
+            <div class="code-zone">
+                <span class="type">String</span>[] noms = {<span class="string">"Ali"</span>, <span class="string">"Eva"</span>}; <br>
+                System.out.println(noms[<span class="keyword">0</span>]); <br>
+                <span class="type">int</span> taille = noms.length;
+            </div>
+            <div class="info-zone">
+                <h4>Gestion des listes :</h4>
+                <ul>
+                    <li><b>String[]</b> : Les crochets indiquent une liste de plusieurs textes.</li>
+                    <li><b>{...}</b> : Contient les valeurs initiales du tableau.</li>
+                    <li><b>[0]</b> : Accède au premier élément (Java compte à partir de 0).</li>
+                    <li><b>.length</b> : Donne automatiquement le nombre total d'éléments.</li>
+                </ul>
+            </div>
+        </div>
+
+        
+
+        <h2>6. Les Méthodes (Fonctions)</h2>
+        <div class="explanation-grid">
+            <div class="code-zone">
+                <span class="keyword">public static void</span> salut(<span class="type">String</span> n) { <br>
+                &nbsp;&nbsp;System.out.println(<span class="string">"Salut "</span> + n); <br>
+                }
+            </div>
+            <div class="info-zone">
+                <h4>Réutilisation :</h4>
+                <ul>
+                    <li><b>void</b> : Indique que la méthode fait une action mais ne renvoie pas de calcul.</li>
+                    <li><b>(String n)</b> : Le paramètre que la méthode attend pour fonctionner.</li>
+                    <li><b>salut("UNIM")</b> : Appel de la méthode pour exécuter son contenu.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>7. Objets et Classes</h2>
+        <div class="explanation-grid">
+            <div class="code-zone">
+                <span class="keyword">class</span> Robot { <br>
+                &nbsp;&nbsp;<span class="type">int</span> id = <span class="keyword">101</span>; <br>
+                } <br><br>
+                Robot monRobot = <span class="keyword">new</span> Robot();
+            </div>
+            <div class="info-zone">
+                <h4>Programmation Objet :</h4>
+                <ul>
+                    <li><b>class</b> : Le plan de construction ou le modèle du robot.</li>
+                    <li><b>new</b> : Le mot-clé pour créer réellement l'objet en mémoire vive.</li>
+                    <li><b>monRobot</b> : Le nom que vous donnez à cet exemplaire précis du modèle.</li>
+                </ul>
+            </div>
+        </div>
+
+        
+
+        <a href="tp-coursjava.html" class="btn-tp">PASSER À LA PRATIQUE <i class="fas fa-rocket"></i></a>
+    </div>
+
+    <footer style="text-align: center; padding: 40px; color: #555; font-size: 0.8rem;">
+        &copy; 2026 UNIM-CODESTART - Excellence en RDC.
+    </footer>
+
+</body>
+</html>

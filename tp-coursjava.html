@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Java Final | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f101a;
+            --unim-red: #ff0000;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% -20%, #1e2a4a, #0f101a);
+            color: white; min-height: 100vh; display: flex; flex-direction: column;
+        }
+
+        /* --- NAVBAR ROUGE --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 5%; background: rgba(15, 16, 26, 0.95);
+            backdrop-filter: blur(10px); border-bottom: 2px solid var(--unim-red);
+        }
+
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 800; color: white; }
+        .logo-box { width: 35px; height: 35px; background: #fff; border-radius: 6px; margin-right: 10px; display: flex; align-items: center; justify-content: center; }
+        .logo-box i { color: var(--unim-red); }
+        .logo-text span { color: var(--unim-red); }
+        .nav-back { color: white; font-size: 1.2rem; text-decoration: none; transition: 0.3s; }
+        .nav-back:hover { color: var(--unim-red); }
+
+        /* --- CONTENU --- */
+        .main-container { flex: 1; padding: 40px 20px; display: flex; justify-content: center; align-items: flex-start; }
+
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px; border-radius: 25px; text-align: center;
+            width: 100%; max-width: 600px;
+        }
+
+        .instructions {
+            background: rgba(255, 0, 0, 0.05); padding: 15px;
+            border-radius: 12px; border-left: 4px solid var(--unim-red);
+            margin-bottom: 20px; text-align: left; font-size: 0.9rem;
+        }
+
+        .code-zone {
+            background: #050505; padding: 25px; border-radius: 15px;
+            text-align: left; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.05);
+            font-family: 'Fira Code', monospace; line-height: 1.6;
+        }
+
+        input {
+            background: #1a1b26; border: 1px solid var(--unim-red);
+            color: #98c379; padding: 8px 12px; width: 100%;
+            border-radius: 5px; outline: none; margin: 10px 0;
+        }
+
+        button {
+            background: var(--unim-red); color: white; border: none;
+            padding: 15px 30px; border-radius: 50px; cursor: pointer;
+            font-weight: 800; width: 100%; transition: 0.3s;
+        }
+        button:hover { transform: scale(1.02); box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4); }
+
+        #feedback { margin-top: 15px; font-weight: bold; min-height: 25px; }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center; padding: 30px; color: #555; font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-box"><i class="fab fa-java"></i></div>
+            <div class="logo-text"><span>UNIM</span>-CODESTART</div>
+        </a>
+        <a href="choisir-cours.html" class="nav-back"><i class="fas fa-times"></i></a>
+    </nav>
+
+    <div class="main-container">
+        <div class="glass-card" id="tp-box">
+            <p id="q-count" style="color: var(--unim-red); font-weight: bold; margin-bottom: 5px;">Question 1</p>
+            <h2 id="q-title" style="margin-bottom: 20px;">Chargement...</h2>
+            
+            <div class="instructions" id="q-desc"></div>
+
+            <div class="code-zone">
+                <div id="code-before"></div>
+                <input type="text" id="userInput" spellcheck="false" autocomplete="off" placeholder="Tapez la réponse ici...">
+                <div id="code-after"></div>
+            </div>
+
+            <button id="checkBtn">VÉRIFIER LE CODE <i class="fas fa-play" style="margin-left:10px;"></i></button>
+            <p id="feedback"></p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 UNIM-CODESTART - Excellence en RDC.
+    </footer>
+
+    <script>
+        // --- DONNÉES ---
+        const exercices = [
+            {
+                t: "Affichage",
+                d: "Affichez 'Hello' dans la console (n'oubliez pas les guillemets et le point-virgule).",
+                b: "public static void main(String[] args) {",
+                a: "}",
+                s: 'System.out.println("Hello");'
+            },
+            {
+                t: "Variables",
+                d: "Déclarez un entier 'points' égal à 100.",
+                b: "// Votre code :",
+                a: "",
+                s: "int points = 100;"
+            },
+            {
+                t: "Boucles",
+                d: "Complétez la condition pour que i aille jusqu'à 9 (inférieur à 10).",
+                b: "for (int i = 0;",
+                a: "; i++) { }",
+                s: "i < 10"
+            }
+        ];
+
+        let index = 0;
+
+        // --- LOGIQUE ---
+        function updateUI() {
+            if (index >= exercices.length) {
+                document.getElementById('tp-box').innerHTML = "<h2>TP TERMINÉ ! ✔️</h2><p style='margin-top:15px;'>Vous maîtrisez maintenant les bases de Java.</p>";
+                return;
+            }
+
+            const ex = exercices[index];
+            document.getElementById('q-count').innerText = "Question " + (index + 1) + "/" + exercices.length;
+            document.getElementById('q-title').innerText = ex.t;
+            document.getElementById('q-desc').innerText = ex.d;
+            document.getElementById('code-before').innerText = ex.b;
+            document.getElementById('code-after').innerText = ex.a;
+            
+            const input = document.getElementById('userInput');
+            input.value = "";
+            input.focus();
+            document.getElementById('feedback').innerText = "";
+        }
+
+        // Action du bouton
+        document.getElementById('checkBtn').addEventListener('click', function() {
+            const userVal = document.getElementById('userInput').value.trim();
+            const feed = document.getElementById('feedback');
+
+            if (userVal === exercices[index].s) {
+                feed.innerText = "BRAVO ! Correct.";
+                feed.style.color = "#00ff88";
+                index++;
+                setTimeout(updateUI, 1000);
+            } else {
+                feed.innerText = "ERREUR. Vérifiez la syntaxe.";
+                feed.style.color = "#ff4444";
+            }
+        });
+
+        // Initialisation
+        window.onload = updateUI;
+    </script>
+</body>
+</html>

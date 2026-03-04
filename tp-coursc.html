@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Langage C | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0b0e14;
+            --unim-red: #ff0000;
+            --c-blue: #00599C;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-dark); color: white; min-height: 100vh; }
+
+        /* --- NAVBAR ROUGE (Instruction mémorisée) --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 5%; background: rgba(11, 14, 20, 0.98);
+            border-bottom: 2px solid var(--unim-red); position: sticky; top: 0; z-index: 1000;
+        }
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 800; color: white; }
+        .logo-box { width: 35px; height: 35px; background: #fff; border-radius: 6px; margin-right: 10px; display: flex; align-items: center; justify-content: center; color: var(--unim-red); font-weight: bold; }
+
+        /* --- TP CONTAINER --- */
+        .tp-wrapper { max-width: 650px; margin: 50px auto; padding: 0 20px; }
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px; border-radius: 25px; text-align: center;
+        }
+
+        .progress-bar { width: 100%; height: 6px; background: #222; border-radius: 10px; margin-bottom: 25px; overflow: hidden; }
+        #fill { height: 100%; background: var(--unim-red); width: 0%; transition: 0.4s; }
+
+        .question-box { background: #1a1e26; padding: 20px; border-radius: 15px; border-left: 4px solid var(--c-blue); text-align: left; margin-bottom: 25px; }
+        
+        input {
+            background: #0b0e14; border: 1px solid #333; color: #a6e22e;
+            padding: 15px; width: 100%; border-radius: 8px; outline: none;
+            font-family: 'Consolas', monospace; font-size: 1rem; margin-top: 15px;
+        }
+        input:focus { border-color: var(--c-blue); }
+
+        button {
+            background: var(--c-blue); color: white; border: none;
+            padding: 15px 30px; border-radius: 50px; cursor: pointer;
+            font-weight: 800; width: 100%; transition: 0.3s;
+        }
+        button:hover { background: #004477; transform: translateY(-2px); }
+
+        #res { margin-top: 20px; font-weight: bold; min-height: 25px; }
+        .success { color: #a6e22e; }
+        .error { color: #f92672; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-box">C</div>
+            <div class="logo-text">UNIM-<span>CODESTART</span></div>
+        </a>
+        <a href="choisir-cours.html" style="color:white;"><i class="fas fa-times"></i></a>
+    </nav>
+
+    <div class="tp-wrapper">
+        <div class="glass-card" id="main-tp">
+            <div class="progress-bar"><div id="fill"></div></div>
+            
+            <h2 id="q-title" style="color: var(--c-blue); margin-bottom: 15px;">Question 1</h2>
+            
+            <div class="question-box">
+                <p id="q-text">Chargement du défi...</p>
+                <input type="text" id="repC" spellcheck="false" autocomplete="off">
+            </div>
+
+            <button onclick="checkC()">VÉRIFIER LA SYNTAXE <i class="fas fa-microchip" style="margin-left:10px;"></i></button>
+            <p id="res"></p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { t: "1. Sortie Standard", q: "Quelle fonction permet d'afficher du texte en C ?", s: "printf" },
+            { t: "2. Types", q: "Déclarez un entier nommé 'age' égal à 20 (n'oubliez pas le ;)", s: "int age = 20;" },
+            { t: "3. Adresses", q: "Quel symbole (opérateur) donne l'adresse d'une variable ?", s: "&" },
+            { t: "4. Pointeurs", q: "Déclarez un pointeur d'entier nommé 'p'.", s: "int *p;" },
+            { t: "5. Fin de Main", q: "Quelle instruction termine proprement la fonction main ?", s: "return 0;" }
+        ];
+
+        let index = 0;
+
+        function loadQ() {
+            if (index >= questions.length) {
+                document.getElementById('main-tp').innerHTML = `
+                    <i class="fas fa-check-double" style="font-size: 4rem; color: #a6e22e;"></i>
+                    <h2 style="margin-top:20px;">MAÎTRISE DU C VALIDÉE</h2>
+                    <p>Votre rigueur est digne d'un expert UNIM.</p>
+                    <br><a href="choisir-cours.html" style="color:var(--c-blue); text-decoration:none; font-weight:bold;">RETOUR AU MENU</a>
+                `;
+                return;
+            }
+            const data = questions[index];
+            document.getElementById('q-title').innerText = data.t;
+            document.getElementById('q-text').innerText = data.q;
+            document.getElementById('repC').value = "";
+            document.getElementById('res').innerText = "";
+            document.getElementById('fill').style.width = (index / questions.length * 100) + "%";
+        }
+
+        function checkC() {
+            let r = document.getElementById("repC").value.trim();
+            let res = document.getElementById("res");
+
+            if(r === questions[index].s) {
+                res.innerHTML = "Syntaxe correcte ! ✅";
+                res.className = "success";
+                index++;
+                setTimeout(loadQ, 1200);
+            } else {
+                res.innerHTML = "Erreur de syntaxe. Respectez la casse et les symboles.";
+                res.className = "error";
+            }
+        }
+
+        window.onload = loadQ;
+    </script>
+</body>
+</html>

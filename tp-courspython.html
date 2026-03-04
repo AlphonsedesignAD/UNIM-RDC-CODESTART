@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Python Progressif | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- DESIGN MÉMORISÉ UNIM-CODESTART --- */
+        :root {
+            --bg-dark: #0f101a;
+            --unim-red: #ff0000;
+            --py-blue: #3776ab;
+            --py-yellow: #ffd43b;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% -20%, #1e2a4a, #0f101a);
+            color: white; min-height: 100vh;
+        }
+
+        /* --- NAVBAR ROUGE (Règle mémorisée) --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 5%; background: rgba(15, 16, 26, 0.95);
+            backdrop-filter: blur(10px); border-bottom: 2px solid var(--unim-red);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 800; color: white; }
+        .logo-box { width: 35px; height: 35px; background: #fff; border-radius: 6px; margin-right: 10px; display: flex; align-items: center; justify-content: center; }
+        .logo-box i { color: var(--unim-red); }
+
+        /* --- CONTENEUR TP --- */
+        .tp-wrapper { max-width: 650px; margin: 40px auto; padding: 0 20px; }
+
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px; border-radius: 25px; text-align: center;
+        }
+
+        .progress-bar { width: 100%; height: 6px; background: #222; border-radius: 10px; margin-bottom: 25px; overflow: hidden; }
+        #fill { height: 100%; background: var(--unim-red); width: 0%; transition: 0.4s; }
+
+        .instructions {
+            background: rgba(255, 212, 59, 0.1); padding: 15px;
+            border-radius: 12px; border-left: 4px solid var(--py-yellow);
+            margin-bottom: 25px; text-align: left; font-size: 0.9rem; color: #eee;
+        }
+
+        .code-input-zone {
+            background: #1e1e1e; padding: 25px; border-radius: 15px;
+            text-align: left; margin-bottom: 25px; border: 1px solid #333;
+        }
+
+        input {
+            background: #2d2d2d; border: 1px solid #444; color: #ffd43b;
+            padding: 12px; width: 100%; border-radius: 8px; outline: none;
+            font-family: 'Fira Code', monospace; font-size: 1rem; margin-top: 10px;
+        }
+        input:focus { border-color: var(--py-blue); }
+
+        button {
+            background: var(--py-blue); color: white; border: none;
+            padding: 15px 30px; border-radius: 50px; cursor: pointer;
+            font-weight: 800; width: 100%; transition: 0.3s;
+        }
+        button:hover { background: #2b5b84; transform: translateY(-2px); }
+
+        #message { margin-top: 20px; font-weight: bold; min-height: 25px; }
+        .success { color: #00ff88; }
+        .error { color: #ff4444; }
+
+        footer { text-align: center; padding: 30px; color: #444; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-box"><i class="fab fa-python"></i></div>
+            <div class="logo-text">UNIM-<span>CODESTART</span></div>
+        </a>
+        <a href="choisir-cours.html" style="color:white;"><i class="fas fa-times"></i></a>
+    </nav>
+
+    <div class="tp-wrapper">
+        <div class="glass-card" id="main-box">
+            <div class="progress-bar"><div id="fill"></div></div>
+            
+            <h2 id="title" style="color: var(--py-yellow); margin-bottom: 10px;">Défi 1</h2>
+            <div class="instructions" id="desc">Chargement...</div>
+
+            <div class="code-input-zone">
+                <label id="label-code" style="font-size: 0.8rem; color: #888;"># Tape ton code Python :</label>
+                <input type="text" id="userInput" spellcheck="false" autocomplete="off">
+            </div>
+
+            <button onclick="verifier()">VÉRIFIER LE CODE <i class="fas fa-terminal" style="margin-left:10px;"></i></button>
+            <p id="message"></p>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 UNIM-CODESTART - Excellence en Python</footer>
+
+    <script>
+        // --- BASE DE DONNÉES DES DÉFIS (Progressif) ---
+        const defis = [
+            { t: "Affichage", d: "Affiche le texte 'Hello UNIM' avec la fonction print.", s: "print('Hello UNIM')", s2: 'print("Hello UNIM")' },
+            { t: "Listes", d: "Ajoute 'Bukavu' à la liste 'villes' (utilise villes.append).", s: "villes.append('Bukavu')", s2: 'villes.append("Bukavu")' },
+            { t: "Logique", d: "Crée une condition : si age est supérieur ou égal à 18 (termine par :)", s: "if age >= 18:", s2: "if age >= 18 :" },
+            { t: "Fonctions", d: "Définis une fonction nommée 'saluer' sans paramètres.", s: "def saluer():", s2: "def saluer() :" },
+            { t: "Dictionnaires", d: "Affiche la valeur de la clé 'nom' de l'objet 'etudiant'.", s: "print(etudiant['nom'])", s2: 'print(etudiant["nom"])' }
+        ];
+
+        let index = 0;
+
+        function chargerDefi() {
+            if (index >= defis.length) {
+                document.getElementById('main-box').innerHTML = `
+                    <i class="fas fa-check-circle" style="font-size: 4rem; color: #00ff88;"></i>
+                    <h2 style="margin-top:20px;">CERTIFICATION PYTHON !</h2>
+                    <p>Bravo, vous avez validé tous les défis UNIM-CODESTART.</p>
+                    <br><a href="choisir-cours.html" style="color:var(--py-yellow); text-decoration:none; font-weight:bold;">RETOUR AU MENU</a>
+                `;
+                return;
+            }
+
+            const actuel = defis[index];
+            document.getElementById('title').innerText = "Défi " + (index + 1) + " : " + actuel.t;
+            document.getElementById('desc').innerText = actuel.d;
+            document.getElementById('userInput').value = "";
+            document.getElementById('message').innerText = "";
+            document.getElementById('fill').style.width = (index / defis.length * 100) + "%";
+        }
+
+        function verifier() {
+            const reponse = document.getElementById('userInput').value.trim();
+            const msg = document.getElementById('message');
+            const solution = defis[index];
+
+            if (reponse === solution.s || reponse === solution.s2) {
+                msg.innerHTML = "Excellent ! Passage au défi suivant... 🚀";
+                msg.className = "success";
+                index++;
+                setTimeout(chargerDefi, 1500);
+            } else {
+                msg.innerHTML = "Syntaxe incorrecte. Vérifiez les guillemets ou les :";
+                msg.className = "error";
+            }
+        }
+
+        // Init
+        window.onload = chargerDefi;
+    </script>
+</body>
+</html>

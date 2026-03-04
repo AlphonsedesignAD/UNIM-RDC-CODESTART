@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Interactif HTML | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --html-color: #e34c26;
+            --unim-red: #ff0000;
+            --bg-dark: #0f101a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --success: #2ecc71;
+            --error: #e74c3c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% -20%, #1e2a4a, #0f101a);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background: rgba(15, 16, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--unim-red);
+        }
+
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 800; }
+        .unim-logo-placeholder {
+            width: 35px; height: 35px; background: #fff; border-radius: 6px;
+            margin-right: 10px; display: flex; align-items: center; justify-content: center;
+        }
+        .unim-logo-placeholder i { color: var(--unim-red); }
+        .logo-text { color: white; }
+        .logo-text span { color: var(--unim-red); }
+
+        /* --- ZONE DE TEST --- */
+        .tp-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .tp-box {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .progression { font-size: 0.8rem; color: var(--unim-red); font-weight: bold; margin-bottom: 10px; text-transform: uppercase; }
+        
+        h2 { margin-bottom: 20px; font-size: 1.8rem; }
+        .consigne { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; margin-bottom: 25px; border-left: 4px solid var(--unim-red); font-style: italic; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--unim-red); box-shadow: 0 0 15px rgba(255,0,0,0.2); }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            background: var(--unim-red);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,0,0,0.3); }
+
+        #feedback { 
+            margin-top: 25px; 
+            padding: 15px; 
+            border-radius: 10px; 
+            display: none; 
+            font-weight: 500;
+        }
+
+        .success-style { color: var(--success); background: rgba(46, 204, 113, 0.1); border: 1px solid var(--success); display: block !important; }
+        .error-style { color: var(--error); background: rgba(231, 76, 60, 0.1); border: 1px solid var(--error); display: block !important; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        footer { text-align: center; padding: 20px; color: #555; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="unim-logo-placeholder"><i class="fas fa-university"></i></div>
+            <div class="logo-text"><span>UNIM</span>-CODESTART</div>
+        </a>
+        <a href="courshtml.html" style="color:white; text-decoration:none; font-size:0.9rem;"><i class="fas fa-book"></i> Voir la leçon</a>
+    </nav>
+
+    <div class="tp-container">
+        <div class="tp-box" id="game-box">
+            <div class="progression" id="progress-text">Question 1 / 5</div>
+            <h2 id="titre-tp">🚀 Challenge HTML</h2>
+            <div class="consigne" id="question-text">Chargement...</div>
+            
+            <input type="text" id="reponse" placeholder="Tape ton code ici..." autocomplete="off" spellcheck="false">
+            
+            <button onclick="verifier()">
+                Vérifier <i class="fas fa-check"></i>
+            </button>
+
+            <div id="feedback"></div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 UNIM-RDC CODESTART
+    </footer>
+
+    <script>
+        // Matière complète avec plusieurs réponses acceptées pour plus de souplesse
+        const questions = [
+            { q: "Mets le mot <b>UNIM</b> en gras.", r: ["<strong>UNIM</strong>", "<b>UNIM</b>"] },
+            { q: "Crée un titre de niveau 1 avec le texte <b>Bravo</b>.", r: ["<h1>Bravo</h1>"] },
+            { q: "Souligne le mot <b>Code</b>.", r: ["<u>Code</u>", "<ins>Code</ins>"] },
+            { q: "Écris la balise pour un paragraphe vide.", r: ["<p></p>"] },
+            { q: "Mets le texte <b>Mueka</b> en italique.", r: ["<em>Mueka</em>", "<i>Mueka</i>"] },
+            { q: "Crée un lien vers <b>google.com</b> avec le texte <b>Go</b>.", r: ['<a href="google.com">Go</a>', '<a href="https://google.com">Go</a>'] }
+        ];
+
+        let questionsChoisies = [];
+        let indexActuel = 0;
+        const totalQuestions = 5;
+
+        function initialiser() {
+            // Mélange aléatoire des questions
+            questionsChoisies = [...questions].sort(() => 0.5 - Math.random()).slice(0, totalQuestions);
+            afficher();
+        }
+
+        function afficher() {
+            const current = questionsChoisies[indexActuel];
+            document.getElementById("progress-text").innerText = `Question ${indexActuel + 1} / ${totalQuestions}`;
+            document.getElementById("question-text").innerHTML = current.q;
+            document.getElementById("reponse").value = "";
+            document.getElementById("feedback").style.display = "none";
+        }
+
+        function verifier() {
+            // Nettoyage : On enlève les espaces et on met en minuscule pour comparer juste le code
+            let userRep = document.getElementById("reponse").value.trim().replace(/\s/g, '').toLowerCase();
+            let reponsesPossibles = questionsChoisies[indexActuel].r;
+            let feedback = document.getElementById("feedback");
+
+            // Vérifie si la réponse nettoyée correspond à l'une des solutions
+            let estCorrect = reponsesPossibles.some(sol => sol.trim().replace(/\s/g, '').toLowerCase() === userRep);
+
+            if(estCorrect) {
+                feedback.innerHTML = "🎉 Excellent ! C'est correct.";
+                feedback.className = "success-style";
+                
+                setTimeout(() => {
+                    indexActuel++;
+                    if(indexActuel < totalQuestions) {
+                        afficher();
+                    } else {
+                        terminer();
+                    }
+                }, 1200);
+            } else {
+                feedback.innerHTML = "❌ Oups ! Ce n'est pas tout à fait ça.";
+                feedback.className = "error-style";
+                document.getElementById("game-box").style.animation = "none";
+                setTimeout(() => document.getElementById("game-box").style.animation = "shake 0.3s", 1);
+            }
+        }
+
+        function terminer() {
+            document.getElementById("game-box").innerHTML = `
+                <i class="fas fa-trophy" style="font-size: 4rem; color: gold; margin-bottom: 20px;"></i>
+                <h2>Félicitations !</h2>
+                <p>Tu as validé tes connaissances en HTML.</p>
+                <br>
+                <a href="choisir-cours.html" style="text-decoration:none;">
+                    <button>Passer au cours suivant <i class="fas fa-arrow-right"></i></button>
+                </a>
+            `;
+        }
+
+        initialiser();
+    </script>
+</body>
+</html>

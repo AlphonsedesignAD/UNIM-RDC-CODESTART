@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choisir un cours | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f101a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --unim-red: #ff0000;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% -20%, #1e2a4a, #0f101a);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR (INSTRUCTION : TOUJOURS ROUGE) --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background: rgba(15, 16, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--unim-red); /* Bordure rouge mémorisée */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            z-index: 10;
+        }
+
+        /* Image du logo intégrée */
+        .logo-img {
+            height: 40px;
+            width: auto;
+            margin-right: 12px;
+        }
+
+        .logo-text { color: white; font-weight: 800; font-size: 1.2rem; white-space: nowrap; }
+        .logo-text span { color: var(--unim-red); }
+
+        .nav-home {
+            text-decoration: none;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-home:hover {
+            background: var(--unim-red);
+            transform: scale(1.05);
+        }
+
+        /* --- HEADER --- */
+        header { text-align: center; padding: 60px 20px 30px; }
+        header h1 { font-size: clamp(1.5rem, 6vw, 2.5rem); margin-bottom: 12px; }
+        header h1 span { color: var(--unim-red); }
+        header p { color: #888; font-size: 1rem; max-width: 600px; margin: 0 auto; }
+
+        /* --- GRID DES COURS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .lang-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 20px;
+            border-radius: 24px;
+            text-decoration: none;
+            color: white;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .lang-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--unim-red);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .lang-card i { font-size: 3.5rem; margin-bottom: 20px; }
+        .lang-card h3 { font-size: 1.3rem; font-weight: 700; }
+
+        /* Couleurs des icônes langages */
+        .html i { color: #E34F26; }
+        .css i { color: #1572B6; }
+        .js i { color: #F7DF1E; }
+        .python i { color: #3776AB; }
+        .c i { color: #cca8a8; }
+        .java i { color: #007396; }
+        .php i { color: #777BB4; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        }
+
+        @media (max-width: 480px) {
+            nav { padding: 12px 4%; }
+            .logo-text { font-size: 1rem; }
+            .logo-img { height: 32px; }
+            .nav-home span { display: none; } /* On cache le texte "Accueil" sur mobile */
+            .grid { grid-template-columns: 1fr; } 
+            .lang-card { padding: 30px 20px; }
+        }
+
+        footer { text-align: center; padding: 40px; color: #444; font-size: 0.8rem; border-top: 1px solid var(--glass); margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="img/cropped-UNIM-RDC.png" alt="UNIM Logo" class="logo-img">
+            <div class="logo-text"><span>UNIM</span>-CODESTART</div>
+        </a>
+        
+        <a href="index.html" class="nav-home">
+            <i class="fas fa-home"></i> <span>Accueil</span>
+        </a>
+    </nav>
+
+    <header>
+        <h1>Parcours <span>UNIM</span>-CODESTART</h1>
+        <p>Quelle technologie souhaitez-vous maîtriser aujourd'hui ? Choisissez votre voie vers l'expertise numérique.</p>
+    </header>
+
+    <div class="grid">
+        <a href="courshtml.html" class="lang-card html">
+            <i class="fab fa-html5"></i>
+            <h3>HTML 5</h3>
+        </a>
+
+        <a href="courscss.html" class="lang-card css">
+            <i class="fab fa-css3-alt"></i>
+            <h3>CSS 3</h3>
+        </a>
+
+        <a href="coursjs.html" class="lang-card js">
+            <i class="fab fa-js"></i>
+            <h3>JavaScript</h3>
+        </a>
+
+        <a href="courspython.html" class="lang-card python">
+            <i class="fab fa-python"></i>
+            <h3>Python</h3>
+        </a>
+
+        <a href="coursc.html" class="lang-card c">
+            <i class="fas fa-file-code"></i>
+            <h3>Langage C</h3>
+        </a>
+
+        <a href="coursjava.html" class="lang-card java">
+            <i class="fab fa-java"></i>
+            <h3>Java</h3>
+        </a>
+
+        <a href="coursphp.html" class="lang-card php">
+            <i class="fab fa-php"></i>
+            <h3>PHP</h3>
+        </a>
+    </div>
+
+    <footer>
+        &copy; 2026 UNIM-RDC CODESTART • Excellence en Ingénierie Logicielle
+    </footer>
+
+</body>
+</html>

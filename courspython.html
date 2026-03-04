@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours Python | UNIM-CODESTART</title>
+<link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-dark:#0f101a;
+    --unim-red:#ff0000;
+    --py-blue:#3776ab;
+    --py-yellow:#ffd43b;
+    --glass:rgba(255,255,255,0.05);
+}
+
+@keyframes slideIn {
+    from {opacity:0; transform:translateX(-20px);}
+    to {opacity:1; transform:translateX(0);}
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Fira Code', monospace;
+}
+
+body{
+    background:var(--bg-dark);
+    background-image: radial-gradient(circle at 50% -20%, #1e2a4a, #0f101a);
+    color:#a9b7c6;
+    min-height:100vh;
+    line-height:1.7;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 5%;
+    background:rgba(15,16,26,0.95);
+    backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--unim-red);
+    position:sticky;
+    top:0;
+}
+
+.nav-logo{
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+    font-weight:800;
+    color:white;
+}
+
+.logo-box{
+    width:35px;
+    height:35px;
+    background:#fff;
+    border-radius:6px;
+    margin-right:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo-box i{color:var(--unim-red);}
+.logo-text span{color:var(--unim-red);font-family:'Poppins';}
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.glass-card{
+    background:var(--glass);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:20px;
+}
+
+h1{
+    color:var(--py-yellow);
+    text-align:center;
+    margin-bottom:30px;
+    font-family:'Poppins';
+}
+
+h3{
+    color:var(--py-blue);
+    margin-top:30px;
+    border-bottom:1px solid #333;
+    display:flex;
+    align-items:center;
+    font-family:'Poppins';
+}
+
+h3 i{margin-right:10px;}
+
+p{margin:10px 0;}
+
+.py-box{
+    background:#1e1e1e;
+    padding:20px;
+    border-radius:10px;
+    margin:15px 0;
+    border-left:4px solid var(--py-yellow);
+    animation:slideIn 0.5s ease-out;
+}
+
+.keyword{color:#cc7832;}
+.func{color:#ffc66d;}
+.string{color:#6a8759;}
+.number{color:#6897bb;}
+.comment{color:#808080;font-style:italic;}
+
+.btn-tp{
+    display:block;
+    width:fit-content;
+    margin:40px auto 0;
+    padding:15px 40px;
+    background:var(--py-blue);
+    color:white;
+    text-align:center;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:bold;
+    font-family:'Poppins';
+    transition:0.3s;
+}
+
+.btn-tp:hover{
+    background:var(--py-yellow);
+    color:#000;
+    transform:scale(1.05);
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#444;
+    font-size:0.8rem;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo">
+<div class="logo-box"><i class="fab fa-python"></i></div>
+<div class="logo-text"><span>UNIM</span>-CODESTART</div>
+</a>
+<a href="choisir-cours.html" style="color:white;"><i class="fas fa-times"></i></a>
+</nav>
+
+<div class="container">
+<div class="glass-card">
+
+<h1>🐍 Guide Complet Python</h1>
+<p>Python est utilisé en IA, cybersécurité, data science et développement web. Sa simplicité le rend puissant.</p>
+
+<h3><i class="fas fa-terminal"></i> 1. Entrées / Sorties</h3>
+<p><b>print()</b> affiche un message. <b>input()</b> récupère une donnée utilisateur.</p>
+<div class="py-box">
+<span class="func">print</span>(<span class="string">"Salut UNIM"</span>) <br>
+nom = <span class="func">input</span>(<span class="string">"Ton nom ? "</span>)
+</div>
+
+<h3><i class="fas fa-list"></i> 2. Variables & Listes</h3>
+<p>Python détecte automatiquement le type.</p>
+<div class="py-box">
+age = <span class="number">20</span> <span class="comment"># entier</span> <br>
+villes = [<span class="string">"Goma"</span>, <span class="string">"Kinshasa"</span>] <br>
+villes.<span class="func">append</span>(<span class="string">"Bukavu"</span>)
+</div>
+
+<h3><i class="fas fa-code-branch"></i> 3. Conditions</h3>
+<p>L'indentation est obligatoire en Python.</p>
+<div class="py-box">
+<span class="keyword">if</span> age >= <span class="number">18</span>: <br>
+&nbsp;&nbsp;<span class="func">print</span>(<span class="string">"Majeur"</span>) <br>
+<span class="keyword">else</span>: <br>
+&nbsp;&nbsp;<span class="func">print</span>(<span class="string">"Mineur"</span>)
+</div>
+
+<h3><i class="fas fa-redo"></i> 4. Boucles</h3>
+<div class="py-box">
+<span class="keyword">for</span> ville <span class="keyword">in</span> villes: <br>
+&nbsp;&nbsp;<span class="func">print</span>(ville)
+</div>
+
+<h3><i class="fas fa-cube"></i> 5. Fonctions</h3>
+<div class="py-box">
+<span class="keyword">def</span> <span class="func">calculer_total</span>(prix, quantite): <br>
+&nbsp;&nbsp;<span class="keyword">return</span> prix * quantite
+</div>
+
+<h3><i class="fas fa-address-book"></i> 6. Dictionnaires</h3>
+<div class="py-box">
+etudiant = {<span class="string">"nom"</span>:<span class="string">"Jean"</span>, <span class="string">"score"</span>:<span class="number">95</span>} <br>
+<span class="func">print</span>(etudiant[<span class="string">"nom"</span>])
+</div>
+
+<h3><i class="fas fa-bolt"></i> 7. Gestion des Erreurs</h3>
+<p>Empêche le programme de planter.</p>
+<div class="py-box">
+<span class="keyword">try</span>: <br>
+&nbsp;&nbsp;x = <span class="number">10</span> / <span class="number">0</span> <br>
+<span class="keyword">except</span>: <br>
+&nbsp;&nbsp;<span class="func">print</span>(<span class="string">"Erreur détectée"</span>)
+</div>
+
+<h3><i class="fas fa-layer-group"></i> 8. Compréhension de Liste</h3>
+<div class="py-box">
+carres = [x*x <span class="keyword">for</span> x <span class="keyword">in</span> range(<span class="number">5</span>)]
+</div>
+<p>Version rapide et élégante d'une boucle.</p>
+
+<h3><i class="fas fa-user"></i> 9. Classes</h3>
+<div class="py-box">
+<span class="keyword">class</span> Personne: <br>
+&nbsp;&nbsp;<span class="keyword">def</span> __init__(self, nom): <br>
+&nbsp;&nbsp;&nbsp;&nbsp;self.nom = nom <br><br>
+p = Personne(<span class="string">"Ali"</span>)
+</div>
+
+<h3><i class="fas fa-file"></i> 10. Lecture de Fichier</h3>
+<div class="py-box">
+<span class="keyword">with</span> <span class="func">open</span>(<span class="string">"fichier.txt"</span>) <span class="keyword">as</span> f: <br>
+&nbsp;&nbsp;contenu = f.<span class="func">read</span>()
+</div>
+
+<a href="tp-courspython.html" class="btn-tp">VÉRIFIER MES ACQUIS →</a>
+
+</div>
+</div>
+
+<footer>&copy; 2026 UNIM-CODESTART - Le Futur du Code en RDC.</footer>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours PHP | UNIM-CODESTART</title>
+    <link rel="icon" type="image/png" href="img/cropped-UNIM-RDC.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0d0e1b;
+            --unim-red: #ff0000;
+            --php-purple: #777bb4;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-dark); color: #e0e0e0; line-height: 1.6; }
+
+        /* --- NAVBAR ROUGE --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 5%; background: rgba(13, 14, 27, 0.95);
+            border-bottom: 2px solid var(--unim-red); position: sticky; top: 0; z-index: 1000;
+        }
+        .nav-logo { display: flex; align-items: center; text-decoration: none; font-weight: 800; color: white; }
+        .logo-box { width: 35px; height: 35px; background: #fff; border-radius: 6px; margin-right: 10px; display: flex; align-items: center; justify-content: center; color: var(--php-purple); font-weight: bold; }
+
+        /* --- CONTENU --- */
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px; border-radius: 20px;
+        }
+
+        h1 { color: #fff; text-align: center; margin-bottom: 30px; font-size: 2.2rem; }
+        h1 span { color: var(--php-purple); }
+        h3 { color: var(--php-purple); margin-top: 30px; display: flex; align-items: center; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        h3 i { margin-right: 10px; }
+
+        /* --- PHP CODE BLOCK --- */
+        .code-block {
+            background: #1e1e1e; padding: 20px; border-radius: 10px;
+            font-family: 'Fira Code', monospace; overflow-x: auto;
+            border-left: 4px solid var(--php-purple); margin: 15px 0; color: #9cdcfe;
+        }
+        .tag { color: #569cd6; }
+        .keyword { color: #c586c0; }
+        .var { color: #9cdcfe; }
+        .string { color: #ce9178; }
+
+        .btn-tp {
+            display: block; width: fit-content; margin: 40px auto 0; padding: 15px 40px;
+            background: var(--php-purple); color: white; text-decoration: none;
+            border-radius: 50px; font-weight: 800; transition: 0.3s;
+        }
+        .btn-tp:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(119, 123, 180, 0.4); }
+
+        footer { text-align: center; padding: 40px; color: #444; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-box"><i class="fab fa-php"></i></div>
+            <div class="logo-text">UNIM-<span>CODESTART</span></div>
+        </a>
+        <a href="choisir-cours.html" style="color:white;"><i class="fas fa-times"></i></a>
+    </nav>
+
+    <div class="container">
+        <div class="glass-card">
+            <h1>PHP : <span>Serveur & Dynamisme</span></h1>
+            <p>Le PHP (Hypertext Preprocessor) s'exécute sur le serveur avant d'envoyer le HTML au navigateur.</p>
+
+            <h3><i class="fas fa-code"></i> 1. Balises et Affichage</h3>
+            <p>Tout code PHP doit être ouvert et fermé proprement.</p>
+            <div class="code-block">
+                <span class="tag">&lt;?php</span> <br>
+                &nbsp;&nbsp;<span class="keyword">echo</span> <span class="string">"Bonjour UNIM"</span>; <br>
+                <span class="tag">?&gt;</span>
+            </div>
+
+            <h3><i class="fas fa-dollar-sign"></i> 2. Variables</h3>
+            <p>En PHP, toutes les variables commencent par le symbole <b>$</b>.</p>
+            <div class="code-block">
+                <span class="var">$nom</span> = <span class="string">"Admin"</span>; <br>
+                <span class="var">$age</span> = <span class="var">25</span>;
+            </div>
+
+            <h3><i class="fas fa-link"></i> 3. Concaténation</h3>
+            <p>On utilise le point (<b>.</b>) pour coller deux morceaux de texte.</p>
+            <div class="code-block">
+                <span class="keyword">echo</span> <span class="string">"Salut "</span> . <span class="var">$nom</span>;
+            </div>
+
+            <h3><i class="fas fa-database"></i> 4. Superglobales (POST/GET)</h3>
+            <p>Pour récupérer les données d'un formulaire.</p>
+            <div class="code-block">
+                <span class="var">$email</span> = <span class="var">$_POST</span>[<span class="string">'email'</span>];
+            </div>
+            
+
+            <h3><i class="fas fa-key"></i> 5. Sessions</h3>
+            <p>Pour garder un utilisateur connecté sur toutes les pages.</p>
+            <div class="code-block">
+                <span class="func">session_start</span>(); <br>
+                <span class="var">$_SESSION</span>[<span class="string">'user'</span>] = <span class="string">"Paul"</span>;
+            </div>
+
+            <h3><i class="fas fa-plug"></i> 6. Connexion Base de Données (PDO)</h3>
+            <div class="code-block">
+                <span class="var">$db</span> = <span class="keyword">new</span> <span class="func">PDO</span>(<span class="string">'mysql:host=localhost;dbname=unim'</span>, <span class="string">'root'</span>, <span class="string">''</span>);
+            </div>
+
+            <a href="tp-coursphp.html" class="btn-tp">DÉMARRER LE TP PHP →</a>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 UNIM-CODESTART - Back-end Power.</footer>
+
+</body>
+</html>
